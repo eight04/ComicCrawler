@@ -31,9 +31,9 @@ from .core import get_scale, safe_tk, STATE
 from .select_episodes import select_episodes
 from .cli_progress import CLIProgress
 
-def reselect_episodes(root, mission):
+def reselect_episodes(root, mission, **args):
 	with load_episodes(mission):
-		if select_episodes(root, mission):
+		if select_episodes(root, mission, **args):
 			mission.state = "ANALYZED"
 
 def draw_last_update(t):
@@ -685,17 +685,18 @@ class MainWindow(ViewMixin, EventMixin):
 			return
 			
 		def on_success():
-			if len(mission.episodes) == 1:
-				return
-				
-			if not mission.module.config.getboolean("selectall"):
-				for ep in mission.episodes:
-					ep.skip = True
+			with load_episodes(mission):
+				if len(mission.episodes) == 1:
+					return
+					
+				if not mission.module.config.getboolean("selectall"):
+					for ep in mission.episodes:
+						ep.skip = True
 					
 			# note that on_finished is called in the analyzer thread, we can't
 			# call select_episodes directly.
 			defer = worker.Defer()
-			self.thread.later(select_episodes, self.root, mission, on_closed=defer.resolve)
+			self.thread.later(reselect_episodes, self.root, mission, on_closed=defer.resolve)
 			if not defer.get():
 				mission_manager.remove("view", mission)
 				

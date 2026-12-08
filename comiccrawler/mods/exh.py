@@ -20,7 +20,8 @@ name = "e紳士"
 noepfolder = True
 rest = 5
 config = {
-	"original": "false"
+	"original": "false",
+	"max_title_length": "100"
 }
 
 def get_boolean(s):
@@ -44,6 +45,9 @@ def get_title(html, url):
 	check_login(html, page="ep")
 	title = re.findall("<h1 id=\"g(j|n)\">(.+?)</h1>", html)[-1][1]
 	hash = re.search(r"/g/(\w+/\w+)", url).group(1)
+	max_len = config.getint("max_title_length")
+	if len(title) > max_len:
+		title = title[:max_len] + "..."
 	return unescape("{title} ({hash})".format(title=title, hash=hash))
 
 def get_episodes(html, url):
