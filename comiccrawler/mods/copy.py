@@ -22,25 +22,29 @@ def get_title(html, url):
 
 def get_pass(html):
 	try:
-		return re.search('class="disposablePass"\s+disposable="([^"]+)', html).group(1)
+		return re.search(r'class="disposablePass"\s+disposable="([^"]+)', html).group(1)
 	except AttributeError:
 		pass
 	try:
-		return re.search('class="disPass"\s+contentKey="([^"]+)', html).group(1)
+		return re.search(r'class="disPass"\s+contentKey="([^"]+)', html).group(1)
 	except AttributeError:
 		pass
-	return re.search("(?:dio|jojo)\s*=\s*'([^']+)", html).group(1)
+	try:
+		return re.search(r"(?:dio|jojo)\s*=\s*'([^']+)", html).group(1)
+	except AttributeError:
+		pass
+	return re.search("var ccz = '([^']+)", html).group(1)
 
 def get_data(html):
 	try:
-		return re.search('class="disposableData"\s+disposable="([^"]+)', html).group(1)
+		return re.search(r'class="disposableData"\s+disposable="([^"]+)', html).group(1)
 	except AttributeError:
 		pass
 	try:
-		return re.search('class="disData"\s+contentKey="([^"]+)', html).group(1)	
+		return re.search(r'class="disData"\s+contentKey="([^"]+)', html).group(1)	
 	except AttributeError:
 		pass
-	return re.search('class="imageData"\s+contentKey="([^"]+)', html).group(1)
+	return re.search(r'class="imageData"\s+contentKey="([^"]+)', html).group(1)
 	
 def extract_data(data, pa):
 	pa = pa.encode("utf8")
