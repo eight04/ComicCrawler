@@ -410,8 +410,22 @@ Todos
 -  Add module.get_episode_id to make the module decide how to compare episodes.
 -  Use HEAD to grab final URL before requesting the image?
 
+Other projects
+--------------
+
+* Web Exporter: https://github.com/eight04/web-exporter
+
 Changelog
 ---------
+
+- 2026.12.8
+
+  - Fix: analyze error in copy.
+  - Fix: handle load_episodes error.
+  - Fix: analyze error in eight.
+  - Fix: pixiv.
+  - Add: max_title_length setting in exh.
+  - Change: bump dependencies. Require Python 3.12+.
 
 - 2025.3.24
 
