@@ -37,7 +37,12 @@ def get_episodes(html, url):
 			}
 		};
 		const location = {set href(url) {output = url;}};
-		const document = {location};
+		const document = {
+            location,
+            documentElement: {
+                getAttribute() { }
+            }
+        };
 		const $ = () => $;
 		$.attr = $.html = $.text = $;
 		const addch = () => {};
