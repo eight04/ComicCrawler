@@ -198,18 +198,18 @@ class DownloadManager:
 		@create_worker
 		def analyze_thread():
 			err = None
-			with load_episodes(mission):
-				try:
+			try:
+				with load_episodes(mission):
 					Analyzer(mission).analyze()
-				except BaseException as _err:
-					err = _err
-					raise
-				else:
-					mission_manager.add("view", mission)
-				finally:
-					if on_finished:
-						on_finished(err)
-					self.analyze_threads.remove(analyze_thread)
+			except BaseException as _err:
+				err = _err
+				raise
+			else:
+				mission_manager.add("view", mission)
+			finally:
+				if on_finished:
+					on_finished(err)
+				self.analyze_threads.remove(analyze_thread)
 		self.analyze_threads.add(analyze_thread)
 		
 	def start_batch_analyze(self, missions):
