@@ -33,8 +33,10 @@ from .cli_progress import CLIProgress
 
 def reselect_episodes(root, mission, **args):
 	with load_episodes(mission):
-		if select_episodes(root, mission, **args):
+		result = select_episodes(root, mission, **args)
+		if result:
 			mission.state = "ANALYZED"
+		return result
 
 def draw_last_update(t):
 	if not t:
@@ -695,10 +697,11 @@ class MainWindow(ViewMixin, EventMixin):
 					
 			# note that on_finished is called in the analyzer thread, we can't
 			# call select_episodes directly.
-			defer = worker.Defer()
-			self.thread.later(reselect_episodes, self.root, mission, on_closed=defer.resolve)
-			if not defer.get():
-				mission_manager.remove("view", mission)
+			def go_select_episodes():
+				result = reselect_episodes(self.root, mission)
+				if not result:
+					mission_manager.remove("view", mission)
+			self.thread.later(go_select_episodes)
 				
 		self.add_analyze(mission, on_success=on_success)
 		
