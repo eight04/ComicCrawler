@@ -418,6 +418,10 @@ Other projects
 Changelog
 ---------
 
+- 2026.12.28
+
+  - Fix: ok button is broken in select_episodes dialog.
+
 - 2026.12.8
 
   - Fix: analyze error in copy.
